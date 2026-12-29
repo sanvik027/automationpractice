@@ -66,6 +66,7 @@ automationpractice/
 │   ├── auth_page.py             # Login, signup entry & authentication validations
 │   ├── account_information.py   # User registration form & account creation
 │   ├── contact_us_page.py       # Contact form, file upload & JS dialog handling
+│   ├── cart_page.py             # Cart page and subscription footer interactions
 │   └── products_page.py         # Product listing, product details & search catalog
 ├── reports/                     # Test execution reporting
 │   ├── assets/style.css         # Styling for HTML report
@@ -81,6 +82,7 @@ automationpractice/
 ├── tests/                       # Pytest test suites
 │   ├── __init__.py
 │   ├── test_contact_us.py       # Contact form submission and file attachment tests
+│   ├── test_cart_page.py        # Cart page test cases
 │   ├── test_home_page.py        # Home page subscription validation
 │   ├── test_login.py            # Parametrized positive and negative login tests
 │   ├── test_products.py         # Catalog browsing, product details & search tests
@@ -244,6 +246,7 @@ pytest -n auto
 | `test_products.py` | `test_search_products` | Searches product catalog by keyword and validates matching results | Keyword search (`"Blue"`) |
 | `test_home_page.py` | `test_home_page_subscription_section` | Validates subscription input in the footer with email submission | Dynamic (`Faker`) |
 | `test_test_cases.py` | `test_test_case_page_navigation` | Verifies navigation to the Test Cases documentation page | URL assertion |
+| `test_cart_page.py` | `test_subscription_in_cart_page` | Verifies subscription succeeds from the Cart page footer | Dynamic unique email |
 
 ---
 

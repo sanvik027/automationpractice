@@ -6,6 +6,7 @@ class HomePage(BasePage):
            # Hyperlinks
          self.contact_us_link = "a[href='/contact_us']"
          self.signup_login_link = "a[href='/login']"
+         self.cart_link = "li a[href='/view_cart']"
          self.test_cases_link ="li a[href='/test_cases']"
          self.products_link = "a[href='/products']"
          self.subscription_header = "h2:has-text('SUBSCRIPTION')"
@@ -20,6 +21,9 @@ class HomePage(BasePage):
 
     def click_signup_login(self):
         self.click(self.signup_login_link)
+
+    def click_cart_link(self):
+        self.click(self.cart_link)
 
     def click_contact_us_link(self):
              self.click(self.contact_us_link)
