@@ -1,0 +1,16 @@
+login_data:
+
+  - scenario: Valid Login
+    email: valid
+    password: valid
+    expected: true
+
+  - scenario: Invalid Password
+    email: valid
+    password: wrongpassword
+    expected: false
+
+  - scenario: Invalid Email
+    email: wrong@yopmail.com
+    password: valid
+    expected: false
