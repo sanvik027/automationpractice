@@ -2,9 +2,10 @@ pipeline {
     agent any
 
     stages {
-        stage('Hello Jenkins') {
+        stage('Verify Python') {
             steps {
-                echo 'Hello bro! Jenkins pipeline is working!'
+                bat 'python --version'
+                bat 'where python'
             }
         }
     }
