@@ -68,3 +68,7 @@ class BasePage:
     )
 
         return texts
+
+    def hover_over_element(self, locator):
+        self.logger.info(f"Hovering over locator: {locator}")
+        self.page.locator(locator).hover()

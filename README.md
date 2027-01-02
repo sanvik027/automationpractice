@@ -114,6 +114,39 @@ automationpractice/
 
 ---
 
+## 🏗 Running the pipeline in Jenkins (Windows)
+
+The repository's `Jenkinsfile` is a Declarative Pipeline for a Windows Jenkins agent. It verifies Python, creates a workspace virtual environment, installs the Python dependencies and Playwright's Chromium browser, runs pytest in headless mode, and archives the HTML report, screenshots, and log.
+
+### 1. Make Python available to the Jenkins service
+
+Jenkins runs builds as its service account, which may have a different `PATH` from the Windows account you use to open a terminal. Install Python 3.10+ on the Jenkins machine and make sure that account can run `python --version`.
+
+If `python` works in your own terminal but not in Jenkins, add the Python installation and its `Scripts` directory to the **system** `PATH`, then restart the Jenkins Windows service. Alternatively, edit `PYTHON` near the top of `Jenkinsfile` to the full path to `python.exe`, for example:
+
+```groovy
+PYTHON = 'C:\\Python312\\python.exe'
+```
+
+### 2. Save the test account in Jenkins Credentials
+
+The login tests need a registered Automation Exercise test account. In Jenkins, create a **Username with password** credential with ID `automationexercise-test-account`; use the test account email as the username. The pipeline exposes these as `APP_EMAIL` and `APP_PASSWORD` only while pytest runs. Do not put credentials in the `Jenkinsfile` or commit a `.env` file.
+
+### 3. Create a Pipeline job from source control
+
+1. In Jenkins, select **New Item**, enter a job name, choose **Pipeline**, then select **OK**.
+2. In the job's **Pipeline** section, set **Definition** to **Pipeline script from SCM**.
+3. Choose **Git**, enter `https://github.com/sanvik027/automationpractice.git`, and select the branch containing the `Jenkinsfile` (for example, `*/master`).
+4. Set **Script Path** to `Jenkinsfile`, save, then select **Build Now**.
+
+If Jenkins does not recognize `withCredentials`, install/enable the **Credentials Binding** plugin. The agent also needs internet access to install Python packages and Chromium and to reach the test site.
+
+### 4. Read the build result
+
+The stages show which setup step failed. On completion, open **Build Artifacts** to download `reports/report.html`, failure screenshots, or `logs/automation.log`. A failed pytest assertion correctly marks the build as failed while still archiving any files that were created.
+
+---
+
 ## 📦 Installation & Setup
 
 ### 1. Clone the Repository
@@ -305,7 +338,7 @@ Every page interaction, navigation event, and assertion is tracked with timestam
 
 ## 💡 Troubleshooting & Best Practices
 
-- **Browser Window Mode**: By default, `conftest.py` runs with `headless=False` for local visual debugging. For CI/CD execution, change `headless=True` in `conftest.py` or add a `--headless` CLI option.
+- **Browser Window Mode**: Tests run with a visible browser by default for local debugging. Use `pytest --headless` for CI/CD runs without a desktop session.
 - **Handling Alert Dialogs**: When interacting with JavaScript alerts/confirms, register an event listener *before* triggering the dialog:
   ```python
   self.page.once("dialog", lambda dialog: dialog.accept())

@@ -28,13 +28,14 @@ def page(request):
 
     with sync_playwright() as p:
         logger.info(f"Launching browser: {browser_name}")
+        headless = request.config.getoption("--headless")
 
         if browser_name == "chromium":
-            browser = p.chromium.launch(headless=False)
+            browser = p.chromium.launch(headless=headless)
         elif browser_name == "firefox":
-            browser = p.firefox.launch(headless=False)
+            browser = p.firefox.launch(headless=headless)
         elif browser_name == "webkit":
-            browser = p.webkit.launch(headless=False)
+            browser = p.webkit.launch(headless=headless)
         else:
             raise ValueError(f"Unsupported Browser: {browser_name}")
 
@@ -113,6 +114,13 @@ def pytest_configure(config):
 
 
 def pytest_addoption(parser):
+    parser.addoption(
+        "--headless",
+        action="store_true",
+        default=False,
+        help="Run the browser without a visible window"
+    )
+
     parser.addoption(
         "--browser",
         action="store",
